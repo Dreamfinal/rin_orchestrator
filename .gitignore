@@ -1,0 +1,13 @@
+# Runtime state: keep the repository source-only and safe to clone.
+mailbox/*
+!mailbox/.gitkeep
+logs/*
+!logs/.gitkeep
+shared/owner-mode.json
+_panel-prefs.json
+_panel-error.log
+*.pid
+
+# Generated test/runtime output.
+tests/_scratch_*/
+tests/_last_*.log

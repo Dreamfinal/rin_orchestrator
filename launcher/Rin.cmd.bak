@@ -1,0 +1,5 @@
+@echo off
+rem Rin auto-poller launcher - portable fallback.
+setlocal
+set "RIN_DIR=%~dp0.."
+powershell -NoProfile -ExecutionPolicy Bypass -File "%RIN_DIR%\rin-auto.ps1" on -Visible

@@ -1,0 +1,22 @@
+{
+  "dry_run": true,
+  "_dry_run_note": "Test-only config. No worker process is executed; all mailbox state is isolated under tests/_scratch_mailbox.",
+  "mailbox": "tests\\_scratch_mailbox",
+  "default_to": "Rey",
+  "max_hops": 3,
+  "base": "",
+  "shared": "shared",
+  "owner_state": "tests\\owner-mode.test.json",
+  "projects": { "ai-kingdom": "test-projects\\ai-kingdom", "A001": "test-projects\\A001", "AITrade": "test-projects\\AITrade", "Tardigrade": "test-projects\\Tardigrade" },
+  "agents": {
+    "Dex": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "dry-run Dex {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run Dex {mission} {scope_adddirs}" } } },
+    "Veda": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "dry-run Veda {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run Veda {mission} {scope_adddirs}" } } },
+    "Maya": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "dry-run Maya {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run Maya {mission} {scope_adddirs}" } } },
+    "Sara": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "dry-run Sara {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-sol", "reasoning_effort": "medium", "wake": "dry-run Sara {mission} {scope_adddirs}" } } },
+    "Rey": { "scope": "all", "runtime": "codex", "cwd": ".", "wake": "dry-run Rey {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run Rey {mission} --disable multi_agent {scope_adddirs}" } } },
+    "Nova": { "availability": "vacation", "scope": "projects", "projects_list": ["ai-kingdom", "A001", "AITrade", "Tardigrade"], "cwd": ".", "wake": "dry-run Nova {mission} {scope_adddirs}" },
+    "Newwie": { "scope": "all", "runtime": "codex", "cwd": ".", "wake": "dry-run Newwie {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run Newwie {mission} --disable multi_agent {scope_adddirs}" } } },
+    "Owner": { "hold_for_owner": true },
+    "Rex": { "availability": "vacation", "mailbox_only": true }
+  }
+}

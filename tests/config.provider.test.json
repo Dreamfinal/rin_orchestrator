@@ -1,0 +1,48 @@
+{
+  "dry_run": true,
+  "mailbox": "tests\\_scratch_provider_mailbox",
+  "default_to": "Dex",
+  "max_hops": 10,
+  "upgrades_v2": false,
+  "base": "",
+  "shared": "shared",
+  "projects": { "A001": "test-projects\\A001" },
+  "agents": {
+    "Dex": {
+      "scope": "project",
+      "runtime": "codex",
+      "cwd": ".",
+      "wake": "dry-run legacy Dex {mission} {scope_adddirs}",
+      "profiles": {
+        "claude": { "model": "sonnet" },
+        "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run codex Dex {mission} {scope_adddirs}" }
+      }
+    },
+    "Veda": {
+      "scope": "project",
+      "runtime": "codex",
+      "cwd": ".",
+      "wake": "dry-run legacy Veda {mission} {scope_adddirs}",
+      "profiles": {
+        "claude": { "model": "sonnet" },
+        "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run codex Veda {mission} {scope_adddirs}" }
+      }
+    },
+    "Maya": {
+      "scope": "project",
+      "runtime": "claude",
+      "cwd": ".",
+      "wake": "dry-run legacy Maya {mission} {scope_adddirs}",
+      "profiles": {
+        "claude": { "model": "opus" },
+        "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run codex Maya {mission} {scope_adddirs}" }
+      }
+    },
+    "Iris": {
+      "scope": "project",
+      "runtime": "codex",
+      "cwd": ".",
+      "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "dry-run codex Iris {mission} {scope_adddirs}" } }
+    }
+  }
+}

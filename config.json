@@ -1,0 +1,28 @@
+{
+  "dry_run": false,
+  "mailbox": "./mailbox",
+  "default_to": "Rey",
+  "max_hops": 3,
+  "upgrades_v2": true,
+  "max_delivery": 3,
+  "lease_seconds": 900,
+  "parallel_wakes": 1,
+  "subagent_global_slots": 0,
+  "run_stale_seconds": 90,
+  "base": "",
+  "shared": "shared",
+  "owner_state": "shared\\owner-mode.json",
+  "projects": {},
+  "agents": {
+    "Dex": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "codex Dex {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Veda": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "codex Veda {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Review the mission file '{mission}' fully and report evidence.\"" } } },
+    "Maya": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "codex Maya {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Sara": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "codex Sara {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-sol", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Rey": { "scope": "all", "runtime": "codex", "cwd": ".", "wake": "codex Rey {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --disable multi_agent --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Nova": { "scope": "projects", "projects_list": [], "runtime": "codex", "cwd": ".", "wake": "codex Nova {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Newwie": { "scope": "all", "runtime": "codex", "cwd": ".", "wake": "codex Newwie {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --disable multi_agent --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Iris": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "codex Iris {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Worker": { "scope": "project", "runtime": "codex", "cwd": ".", "wake": "codex Worker {mission} {scope_adddirs}", "profiles": { "codex": { "model": "gpt-5.6-luna", "reasoning_effort": "medium", "wake": "'' | {codex} exec {model_args} --cd \"{cwd}\" --sandbox workspace-write --skip-git-repo-check {scope_adddirs} \"Read the mission file '{mission}' fully and complete it.\"" } } },
+    "Owner": { "hold_for_owner": true }
+  }
+}
